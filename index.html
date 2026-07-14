@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KR Smart Scheduler — IPS 분석</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- 외부 라이브러리(로컬 포함, 오프라인). XER은 라이브러리 없이 동작. -->
+  <script src="lib/pdf.min.js"></script>
+  <!-- 워커 코드를 미리 로드해 file://에서 Web Worker 없이 메인스레드로 PDF를 파싱한다. -->
+  <script src="lib/pdf.worker.min.js"></script>
+  <script src="lib/xlsx.full.min.js"></script>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="brand"><span class="brand-mark"></span> KR Smart Scheduler</div>
+    <span class="topbar-tag">로컬 전용 · 외부 전송 없음</span>
+  </nav>
+
+  <header class="hero">
+    <span class="pill">철도 IPS 분석</span>
+    <h1>표준 대비, 한눈에 보는<br><span class="accent-text">IPS 공정 분석</span></h1>
+    <p class="hero-sub">철도건설 IPS(관리기준공정표)를 올리면 국가철도공단 IPS Activity 구성표준과 비교해
+      지연현황·주공정선·바차트·문제점을 한 화면에 정리합니다. 모든 처리는 브라우저 안에서 끝납니다.</p>
+  </header>
+
+  <main>
+    <section class="card" id="upload-panel">
+      <div class="card-head"><span class="step">1</span><h2>IPS 파일 업로드</h2></div>
+      <p class="muted small">권장: P6 내보내기(XER/XLSX) — 선후행·Total Float을 읽어 분석이 정확합니다. PDF도 지원하나 한계가 있습니다.</p>
+      <div class="upload-row">
+        <label class="file-btn" for="file-input">파일 선택</label>
+        <input type="file" id="file-input" accept=".xer,.xlsx,.xls,.pdf" hidden>
+        <span id="file-status" class="muted"></span>
+      </div>
+      <div id="capability" class="capability hidden"></div>
+    </section>
+
+    <section class="card hidden" id="settings-panel">
+      <div class="card-head"><span class="step">2</span><h2>분석 기준</h2></div>
+      <div class="settings-grid">
+        <label>개통 목표일
+          <input type="date" id="commissioning-date">
+          <span class="hint" id="commissioning-hint"></span>
+        </label>
+        <label>노선유형
+          <select id="line-type">
+            <option value="hsr_new">고속철도 신설 (시운전 285일)</option>
+            <option value="conv_new" selected>일반철도 신설 (시운전 245일)</option>
+            <option value="upgrade">기존선 개량 (시운전 215일)</option>
+            <option value="hsr_link">고속철도 연결선 (시운전 215일)</option>
+          </select>
+        </label>
+        <label>데이터일자 (선택)
+          <input type="date" id="data-date">
+          <span class="hint">실적·정체 점검에 사용. 모르면 비워두세요.</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card hidden" id="report-panel">
+      <div class="card-head"><span class="step">3</span><h2>분석보고서</h2></div>
+      <div id="report"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span class="muted small">결과는 의심 지점을 짚는 보조자료입니다. 최종 판단은 담당자가 확인하세요.</span>
+  </footer>
+
+  <!-- classic 스크립트(의존 순서대로). 모듈/​fetch를 쓰지 않아 file://로 직접 열어도 동작. -->
+  <script src="config/standard.js"></script>
+  <script src="js/dates.js"></script>
+  <script src="js/detect.js"></script>
+  <script src="js/parser-xer.js"></script>
+  <script src="js/parser-xlsx.js"></script>
+  <script src="js/parser-pdf.js"></script>
+  <script src="js/analyze.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+/* KR Smart Scheduler — 첨부 디자인(보라 강조 · 화이트 카드 · 둥근 모서리) 적용.
+   폰트: Pretendard(로컬 포함, 오프라인). 데이터 표·차트는 가독성 우선으로 유지. */
+
+@font-face {
+  font-family: 'Pretendard';
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+  src: url('../fonts/PretendardVariable.woff2') format('woff2-variations');
+}
+
+:root {
+  --bg: #ffffff;
+  --bg-soft: #f7f7fb;
+  --card: #ffffff;
+  --ink: #16161d;
+  --ink-2: #3c3c46;
+  --muted: #71717f;
+  --line: #ececf1;
+  --accent: #6d5efc;          /* 단일 강조색(보라) */
+  --accent-dark: #5a4be6;
+  --accent-weak: #f3f1ff;
+  --delay: #e5484d;           /* 지연/경고 */
+  --early: #2f9e6b;           /* 빠름/정상 */
+  --warn-bg: #fef2f2;
+  --info-bg: #f4f3ff;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 1px 2px rgba(16,16,30,.05), 0 12px 32px rgba(16,16,30,.06);
+  --shadow-sm: 0 1px 2px rgba(16,16,30,.06);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(1100px 520px at 50% -180px, #efeaff 0%, rgba(239,234,255,0) 70%),
+    var(--bg);
+  color: var(--ink);
+  font-family: 'Pretendard', -apple-system, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+}
+.num, td.num, .data .num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; text-align: right; }
+.hidden { display: none !important; }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+.accent-text { color: var(--accent); }
+
+/* ── 상단바 ── */
+.topbar {
+  max-width: 1080px; margin: 0 auto; padding: 18px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.brand { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 15px; letter-spacing: -0.02em; }
+.brand-mark {
+  width: 18px; height: 18px; border-radius: 6px;
+  background: linear-gradient(135deg, #8b7bff, var(--accent));
+  box-shadow: 0 2px 8px rgba(109,94,252,.45);
+}
+.topbar-tag { font-size: 12px; color: var(--muted); border: 1px solid var(--line); padding: 4px 10px; border-radius: 999px; background: #fff; }
+
+/* ── 히어로 ── */
+.hero { max-width: 760px; margin: 24px auto 8px; padding: 24px 24px 8px; text-align: center; }
+.pill {
+  display: inline-block; font-size: 12.5px; font-weight: 600; color: var(--accent-dark);
+  background: var(--accent-weak); border: 1px solid #e6e1ff; padding: 5px 13px; border-radius: 999px;
+}
+.hero h1 { margin: 18px 0 14px; font-size: 40px; line-height: 1.12; font-weight: 800; letter-spacing: -0.035em; }
+.hero-sub { margin: 0 auto; max-width: 600px; color: var(--muted); font-size: 15px; }
+
+/* ── 메인 / 카드 ── */
+main { max-width: 1080px; margin: 28px auto; padding: 0 24px; display: grid; gap: 22px; }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 26px 28px; box-shadow: var(--shadow);
+}
+.card-head { display: flex; align-items: center; gap: 11px; margin-bottom: 14px; }
+.card-head h2 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+.step {
+  flex: none; width: 26px; height: 26px; border-radius: 8px;
+  background: var(--accent); color: #fff; font-size: 13px; font-weight: 700;
+  display: grid; place-items: center; box-shadow: 0 3px 10px rgba(109,94,252,.4);
+}
+
+/* ── 업로드 ── */
+.upload-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 16px; }
+.file-btn {
+  display: inline-block; cursor: pointer; user-select: none;
+  background: var(--ink); color: #fff; font-weight: 600; font-size: 14px;
+  padding: 11px 20px; border-radius: 999px; transition: transform .08s ease, box-shadow .15s ease;
+  box-shadow: 0 6px 18px rgba(16,16,30,.18);
+}
+.file-btn:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(16,16,30,.24); }
+.file-btn:active { transform: translateY(0); }
+
+/* ── 능력 고지표 ── */
+.capability { margin-top: 18px; border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; }
+.capability table { width: 100%; border-collapse: collapse; }
+.capability th, .capability td { padding: 9px 14px; text-align: left; border-bottom: 1px solid var(--line); font-size: 13px; }
+.capability th { background: var(--bg-soft); font-weight: 600; width: 1%; white-space: nowrap; }
+.cap-yes { color: var(--early); font-weight: 600; }
+.cap-no { color: var(--delay); font-weight: 600; }
+.cap-notes { padding: 12px 14px; background: var(--bg-soft); color: var(--muted); font-size: 12px; }
+
+/* ── 설정 ── */
+.settings-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.settings-grid label { display: flex; flex-direction: column; gap: 7px; font-size: 13px; font-weight: 600; }
+.settings-grid input, .settings-grid select {
+  padding: 9px 11px; border: 1px solid var(--line); border-radius: var(--radius-sm);
+  font-size: 14px; font-family: inherit; background: #fff; color: var(--ink);
+}
+.settings-grid input:focus, .settings-grid select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-weak); }
+.hint { font-weight: 400; color: var(--muted); font-size: 12px; }
+
+/* ── 보고서 공통 ── */
+.note { background: var(--info-bg); border: 1px solid #e7e3ff; border-left: 3px solid var(--accent); padding: 12px 16px; border-radius: var(--radius-sm); font-size: 13px; margin-bottom: 20px; color: var(--ink-2); }
+.note.small { font-size: 12px; }
+
+.report-section { margin-bottom: 30px; }
+.report-section h2 { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; padding-bottom: 8px; border-bottom: 1px solid var(--line); margin: 0 0 14px; }
+
+table.data { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.data th, table.data td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; }
+table.data thead th { background: var(--bg-soft); font-weight: 600; white-space: nowrap; color: var(--ink-2); }
+table.data tbody tr:hover { background: var(--accent-weak); }
+
+/* 개통일 3종 + 진척 요약 카드 */
+.date-summary { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+.ds-card {
+  flex: 1 1 160px; background: #fff; border: 1px solid var(--line);
+  border-radius: var(--radius-sm); padding: 12px 14px;
+}
+.ds-accent { border-color: #d9d4ff; background: var(--accent-weak); }
+.ds-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.ds-value { font-size: 18px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+.ds-accent .ds-value { color: var(--accent-dark); }
+.ds-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+/* CP: 묶인 액티비티 펼치기 */
+.cp-toggle {
+  font: inherit; color: var(--accent-dark); background: var(--accent-weak);
+  border: 1px solid #e6e1ff; border-radius: 999px; padding: 2px 10px; cursor: pointer;
+  font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.cp-toggle:hover { background: #e9e5ff; }
+.cp-toggle:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-weak); }
+.cp-caret { font-size: 10px; color: var(--muted); }
+.cp-table tbody tr.cp-detail:hover { background: transparent; }
+.cp-detail > td { padding: 0 0 0 24px; background: var(--bg-soft); }
+.cp-detail-table { margin: 6px 0; background: #fff; }
+.cp-detail-table thead th { font-size: 12px; }
+.cp-detail-table th, .cp-detail-table td { padding: 6px 10px; }
+
+.badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.badge-delay { background: var(--warn-bg); color: var(--delay); }
+.badge-early { background: #eaf7f0; color: var(--early); }
+.badge-normal { background: #eef0f3; color: var(--muted); }
+.badge-muted { background: #f1f1f4; color: var(--muted); }
+
+.chart { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 12px; background: #fff; }
+
+ul.errors { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.err { padding: 12px 16px; border-radius: var(--radius-sm); font-size: 13px; border: 1px solid transparent; border-left-width: 3px; }
+.err-warn { background: var(--warn-bg); border-color: #f6d4d4; border-left-color: var(--delay); }
+.err-info { background: var(--info-bg); border-color: #e7e3ff; border-left-color: var(--accent); }
+
+.app-footer { max-width: 1080px; margin: 0 auto 48px; padding: 0 24px; text-align: center; }
+
+@media (max-width: 640px) {
+  .hero h1 { font-size: 30px; }
+  .settings-grid { grid-template-columns: 1fr; }
+  .card { padding: 20px; }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "kr-smart-scheduler",
+  "version": "1.0.0",
+  "description": "철도건설 IPS를 국가철도공단 IPS 구성표준과 비교 분석하는 로컬 웹앱",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "pdfjs-dist": "^3.11.174"
+  }
+}
